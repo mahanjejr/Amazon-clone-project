@@ -6,7 +6,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomePage />} />
-      <Route path="checkout" element={}/>
+      <Route path="checkout" element={<div>Heloo this is chekout page</div>} />
     </Routes>
   );
 }
