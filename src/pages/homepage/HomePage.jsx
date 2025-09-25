@@ -1,7 +1,7 @@
 import React from "react";
 import "./HomePage.css";
-import Header from "../components/Header";
-import { products } from "../../../data/products";
+import Header from "../../components/Header";
+import { products } from "../../../../data/products";
 
 const HomePage = () => {
   return (
