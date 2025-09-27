@@ -15,4 +15,5 @@ export default defineConfig({
     },
   },
 });
-// server-proxy configuration
+// server-proxy configuration setup 
+

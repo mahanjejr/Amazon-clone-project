@@ -1,8 +1,9 @@
 import dayjs from "dayjs";
 import React from "react";
 import { Fragment } from "react";
+import { Link } from "react-router";
 
-const OrdersDetails = ({order}) => {
+const OrdersDetails = ({ order }) => {
   return (
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
@@ -31,11 +32,11 @@ const OrdersDetails = ({order}) => {
             </div>
 
             <div className="product-actions">
-              <a href="/tracking">
+              <Link to={`/tracking/${order.id}/${orderProduct.product.id}`}>
                 <button className="track-package-button button-secondary">
                   Track package
                 </button>
-              </a>
+              </Link>
             </div>
           </Fragment>
         );
