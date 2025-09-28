@@ -3,7 +3,7 @@ import dayjs from "dayjs";
 import DeliveryOptions from "./DeliveryOptions";
 import CartItemDetails from "./CartItemDetails";
 
-const OrderSummary = ({ cart, deliveryOptions }) => {
+const OrderSummary = ({ cart, deliveryOptions, loadCart }) => {
   return (
     <div className="order-summary">
       {deliveryOptions.length > 0 &&
@@ -24,11 +24,12 @@ const OrderSummary = ({ cart, deliveryOptions }) => {
               </div>
 
               <div className="cart-item-details-grid">
-                <CartItemDetails cartItem={cartItem}/>
+                <CartItemDetails cartItem={cartItem} />
 
                 <DeliveryOptions
                   deliveryOptions={deliveryOptions}
                   cartItem={cartItem}
+                  loadCart={loadCart}
                 />
               </div>
             </div>
