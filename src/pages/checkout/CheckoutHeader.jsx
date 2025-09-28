@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router";
+import mahanje from "../../../public/images/my logo.png"
 
 const CheckoutHeader = () => {
   return (
@@ -7,8 +8,8 @@ const CheckoutHeader = () => {
       <div className="header-content">
         <div className="checkout-header-left-section">
           <Link to="/">
-            <img className="logo" src="images/logo.png" />
-            <img className="mobile-logo" src="images/mobile-logo.png" />
+            <img className="logo" src={mahanje} />
+            <img className="mobile-logo" src={mahanje} />
           </Link>
         </div>
 

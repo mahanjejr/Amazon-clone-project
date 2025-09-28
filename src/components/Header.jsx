@@ -1,6 +1,7 @@
 import React from "react";
 import "./Header.css";
 import { NavLink } from "react-router";
+import mahanje from "../../public/images/my logo wht.png"
 
 const Header = ({ cart }) => {
   let totalQuantity = 0;
@@ -13,8 +14,8 @@ const Header = ({ cart }) => {
     <div className="header">
       <div className="left-section">
         <NavLink to="/" className="header-link">
-          <img className="logo" src="images/logo-white.png" />
-          <img className="mobile-logo" src="images/mobile-logo-white.png" />
+          <img className="logo" src={mahanje} />
+          <img className="mobile-logo" src={mahanje}/>
         </NavLink>
       </div>
 
