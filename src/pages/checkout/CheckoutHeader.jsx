@@ -1,8 +1,8 @@
 import React from "react";
 import { Link } from "react-router";
-import mahanje from "../../../public/images/my logo.png"
+import mahanje from "../../images/my logo.png";
 
-const CheckoutHeader = () => {
+const CheckoutHeader = ({ paymentSummary }) => {
   return (
     <div className="checkout-header">
       <div className="header-content">
@@ -13,13 +13,15 @@ const CheckoutHeader = () => {
           </Link>
         </div>
 
-        <div className="checkout-header-middle-section">
-          Checkout (
-          <Link className="return-to-home-link" to="/">
-            3 items
-          </Link>
-          )
-        </div>
+        {paymentSummary && (
+          <div className="checkout-header-middle-section">
+            Checkout (
+            <Link className="return-to-home-link" to="/">
+              {paymentSummary.totalItems} items
+            </Link>
+            )
+          </div>
+        )}
 
         <div className="checkout-header-right-section">
           <img src="images/icons/checkout-lock-icon.png" />

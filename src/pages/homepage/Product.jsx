@@ -1,9 +1,12 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
+import { LoadCart } from "../../context/LoadCart";
 
-const Product = ({ product, loadCart }) => {
+const Product = ({ product }) => {
+  const {loadCart} = useContext(LoadCart)
   const [quantity, setQuantity] = useState(1);
+  const [showAddedMsg, setShowAddedMsg] = useState(false);
 
   const addToCart = async () => {
     // update the cart
@@ -14,6 +17,12 @@ const Product = ({ product, loadCart }) => {
     });
     // load the cart without refresh
     await loadCart();
+
+    setShowAddedMsg(true);
+
+    setTimeout(() => {
+      setShowAddedMsg(false);
+    }, 2000);
   };
 
   const selectQuantity = (event) => {
@@ -62,7 +71,7 @@ const Product = ({ product, loadCart }) => {
 
       <div className="product-spacer"></div>
 
-      <div className="added-to-cart">
+      <div className="added-to-cart" style={{ opacity: showAddedMsg ? 1 : 0 }}>
         <img src="images/icons/checkmark.png" />
         Added
       </div>

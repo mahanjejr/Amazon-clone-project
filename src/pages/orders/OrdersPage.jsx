@@ -1,11 +1,13 @@
-import React, { Fragment, useEffect, useState } from "react";
+import React, { Fragment, useContext, useEffect, useState } from "react";
 import "./OrdersPage.css";
 import Header from "../../components/Header";
 import axios from "axios";
 import OrdersDetails from "./OrdersDetails";
 import OrdersHeader from "./OrdersHeader";
+import { LoadCart } from "../../context/LoadCart";
 
-const OrdersPage = ({ cart }) => {
+const OrdersPage = () => {
+  const { cart } = useContext(LoadCart);
   const [orders, setOrders] = useState([]);
 
   useEffect(() => {

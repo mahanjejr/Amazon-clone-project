@@ -1,11 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import "./TrackingPage.css";
 import Header from "../../components/Header";
 import { useParams } from "react-router";
 import axios from "axios";
 import dayjs from "dayjs";
+import { LoadCart } from "../../context/LoadCart";
 
-const TrackingPage = ({ cart }) => {
+const TrackingPage = () => {
+  const {cart} = useContext(LoadCart)
   const { orderId, productId } = useParams();
   const [order, setOrder] = useState(null);
 

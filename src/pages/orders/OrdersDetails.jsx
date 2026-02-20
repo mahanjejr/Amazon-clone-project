@@ -1,12 +1,25 @@
+import axios from "axios";
 import dayjs from "dayjs";
-import React from "react";
+import React, { useContext } from "react";
 import { Fragment } from "react";
 import { Link } from "react-router";
+import { LoadCart } from "../../context/LoadCart";
 
 const OrdersDetails = ({ order }) => {
+  const {loadCart} = useContext(LoadCart)
   return (
     <div className="order-details-grid">
       {order.products.map((orderProduct) => {
+        const AddToCart = async () => {
+          // update the cart
+          await axios.post("/api/cart-items", {
+            // Req body
+            productId: orderProduct.product.id,
+            quantity: 1,
+          });
+          // load the cart without refresh
+          await loadCart();
+        };
         return (
           <Fragment key={orderProduct.product.id}>
             <div className="product-image-container">
@@ -27,7 +40,9 @@ const OrdersDetails = ({ order }) => {
                   className="buy-again-icon"
                   src="images/icons/buy-again.png"
                 />
-                <span className="buy-again-message">Add to Cart</span>
+                <span className="buy-again-message" onClick={AddToCart}>
+                  Add to Cart
+                </span>
               </button>
             </div>
 

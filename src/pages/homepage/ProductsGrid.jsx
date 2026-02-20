@@ -1,15 +1,19 @@
 import React from "react";
 import Product from "./Product";
+import { LoadCart } from "../../context/LoadCart";
 
-const ProductsGrid = ({ products, loadCart }) => {
+const ProductsGrid = ({ products, loading }) => {
   return (
-    <div className="products-grid">
-      {products.map((product) => {
-        return (
-          <Product key={product.id} product={product} loadCart={loadCart} />
-        );
-      })}
-    </div>
+    <>
+      {!loading && products.length === 0 && (
+        <div className="not-found-product">No products found!</div>
+      )}
+      <div className="products-grid">
+        {products.map((product) => {
+          return <Product key={product.id} product={product} />;
+        })}
+      </div>
+    </>
   );
 };
 

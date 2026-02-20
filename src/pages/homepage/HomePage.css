@@ -131,7 +131,7 @@
 }
 
 .home-page .added-to-cart {
-  color: teal;
+  color: #009595;
   font-size: 16px;
 
   display: flex;
@@ -154,4 +154,10 @@
   padding: 8px;
   height: 34px;
   margin-top: 1px;
+}
+
+.not-found-product {
+  font-size: 50px;
+  color: gray;
+  padding: 10px;
 }

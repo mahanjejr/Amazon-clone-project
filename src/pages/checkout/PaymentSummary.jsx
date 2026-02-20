@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useContext } from "react";
 import { useNavigate } from "react-router";
 import { formatMoney } from "../../utils/money";
 import axios from "axios";
+import { LoadCart } from "../../context/LoadCart";
 
-const PaymentSummary = ({ paymentSummary, loadCart }) => {
+const PaymentSummary = ({ paymentSummary }) => {
+  const {loadCart} = useContext(LoadCart)
   const navigate = useNavigate();
 
   const createOrder = async () => {
